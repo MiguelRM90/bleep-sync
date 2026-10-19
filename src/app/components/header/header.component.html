@@ -1,13 +1,13 @@
 <pwa-header
   [title]="'BleepSync'"
   [subtitle]="shiftService.config().currentSurgeonName"
-  [badgeText]="'Guardias'"
+  [badgeText]="''"
   [showInstallButton]="false"
   [showNetworkStatus]="true"
 >
   <!-- Header Logo Slot -->
-  <div header-logo class="flex items-center gap-2.5">
-    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-500/20 border border-emerald-400/30">
+  <div header-logo class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-500/20 border border-emerald-400/30 shrink-0">
       <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="6" width="20" height="14" rx="3"></rect>
         <line x1="6" y1="10" x2="14" y2="10"></line>
@@ -19,24 +19,25 @@
   </div>
 
   <!-- Header Actions Slot -->
-  <div header-actions class="flex items-center gap-2">
+  <div header-actions class="flex items-center gap-1.5 sm:gap-2">
     <!-- Pending sync badge / button -->
     @if (shiftService.pendingSyncCount() > 0) {
       <button
         type="button"
         (click)="shiftService.syncPendingShifts()"
         [disabled]="shiftService.isSyncing()"
-        class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition tactile-btn cursor-pointer"
+        class="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition tactile-btn cursor-pointer shrink-0"
         title="Guardias pendientes de sincronizar con Google Sheets. Haz clic para sincronizar."
       >
         @if (shiftService.isSyncing()) {
           <span class="inline-block w-2.5 h-2.5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></span>
         } @else {
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
           </svg>
         }
-        <span>{{ shiftService.pendingSyncCount() }} pend.</span>
+        <span>{{ shiftService.pendingSyncCount() }}</span>
+        <span class="hidden sm:inline">&nbsp;pend.</span>
       </button>
     }
 
@@ -45,12 +46,13 @@
       (click)="onGoogleDriveClick()"
       [disabled]="shiftService.googleAuthService.isAuthenticating()"
       type="button"
-      class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition tactile-btn border cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      class="h-9 px-2.5 py-1 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 text-xs font-semibold transition tactile-btn border cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
       [ngClass]="{
         'bg-emerald-950/40 text-emerald-300 border-emerald-700/40 hover:bg-emerald-900/40': shiftService.googleAuthService.isConnected(),
         'bg-amber-500/15 text-amber-300 border-amber-500/35 hover:bg-amber-500/25 shadow-sm shadow-amber-950/30': !shiftService.googleAuthService.isConnected()
       }"
       [title]="shiftService.googleAuthService.isConnected() ? 'Google Drive conectado (' + (shiftService.googleAuthService.userProfile()?.email || 'Activo') + '). Clic para abrir ajustes.' : 'Google Drive no conectado. Haz clic para iniciar sesión y sincronizar tus guardias.'"
+      [attr.aria-label]="shiftService.googleAuthService.isConnected() ? 'Google Drive conectado' : 'Conectar Google Drive'"
     >
       @if (shiftService.googleAuthService.isAuthenticating()) {
         <span class="inline-block w-3 h-3 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></span>
@@ -69,8 +71,8 @@
           <path fill="#FBBC05" d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.13z"/>
           <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.13c.95-2.83 3.6-4.96 6.72-4.96z"/>
         </svg>
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 sm:hidden"></span>
         <span class="hidden sm:inline">Conectar Drive</span>
-        <span class="sm:hidden">Conectar</span>
       }
     </button>
 
@@ -78,7 +80,7 @@
     <button
       (click)="openTutorial.emit()"
       type="button"
-      class="w-9 h-9 rounded-xl bg-slate-900/40 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/40 transition tactile-btn border border-emerald-500/20 hover:border-emerald-500/40 cursor-pointer flex items-center justify-center"
+      class="w-9 h-9 rounded-xl bg-slate-900/40 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/40 transition tactile-btn border border-emerald-500/20 hover:border-emerald-500/40 cursor-pointer flex items-center justify-center shrink-0"
       title="Tutorial y Guía de Uso de BleepSync"
       aria-label="Tutorial y Guía de Uso"
     >
@@ -91,7 +93,7 @@
     <button
       (click)="openConfig.emit()"
       type="button"
-      class="w-9 h-9 rounded-xl bg-slate-900/40 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition tactile-btn border border-slate-700/40 hover:border-slate-600 cursor-pointer flex items-center justify-center"
+      class="w-9 h-9 rounded-xl bg-slate-900/40 text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition tactile-btn border border-slate-700/40 hover:border-slate-600 cursor-pointer flex items-center justify-center shrink-0"
       title="Ajustes y conexión Google Sheets"
       aria-label="Ajustes y configuración"
     >
