@@ -1,45 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="bsBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <radialGradient id="bsGlow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bsBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
-    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="bsScr" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#064e3b"/>
       <stop offset="100%" stop-color="#022c22"/>
     </linearGradient>
+    <clipPath id="bsClip">
+      <rect x="16" y="16" width="480" height="480" rx="112" ry="112"/>
+    </clipPath>
   </defs>
-  <!-- Background rounded card -->
-  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
-  <rect x="2" y="2" width="188" height="188" rx="40" fill="none" stroke="#334155" stroke-width="2" opacity="0.6"/>
-
-  <!-- Pager / Bleep device outline -->
-  <rect x="36" y="44" width="120" height="104" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
-  
-  <!-- Pager screen -->
-  <rect x="48" y="56" width="96" height="46" rx="8" fill="url(#screenGrad)" stroke="#10b981" stroke-width="1.5"/>
-  
-  <!-- Pulse / ECG wave line inside screen -->
-  <path d="M54 79 L72 79 L77 65 L83 91 L89 74 L94 82 L98 79 L138 79" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-  <!-- Hospital Cross / Sync indicator -->
-  <circle cx="126" cy="67" r="4" fill="#34d399"/>
-
-  <!-- Tactical buttons on the pager -->
-  <rect x="52" y="114" width="24" height="18" rx="5" fill="#334155"/>
-  <circle cx="64" cy="123" r="3" fill="#94a3b8"/>
-
-  <rect x="84" y="114" width="24" height="18" rx="5" fill="#059669"/>
-  <circle cx="96" cy="123" r="3" fill="#a7f3d0"/>
-
-  <rect x="116" y="114" width="24" height="18" rx="5" fill="#0284c7"/>
-  <circle cx="128" cy="123" r="3" fill="#bae6fd"/>
-
-  <!-- Pager antenna -->
-  <rect x="52" y="32" width="12" height="14" rx="3" fill="#475569"/>
+  <g clip-path="url(#bsClip)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#bsBg)"/>
+    <rect x="16" y="16" width="480" height="480" fill="url(#bsGlow)"/>
+    <rect x="138" y="84" width="35" height="44" rx="9" fill="#475569"/>
+    <circle cx="155" cy="90" r="9" fill="#34d399"/>
+    <rect x="95" y="118" width="322" height="282" rx="48" fill="url(#bsBody)" stroke="#38bdf8" stroke-width="9"/>
+    <rect x="125" y="151" width="262" height="125" rx="23" fill="url(#bsScr)" stroke="#10b981" stroke-width="5"/>
+    <path d="M143 215 L192 215 L207 177 L224 253 L241 200 L255 225 L267 215 L369 215" fill="none" stroke="#34d399" stroke-opacity="0.28" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M143 215 L192 215 L207 177 L224 253 L241 200 L255 225 L267 215 L369 215" fill="none" stroke="#6ee7b7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="346" cy="180" r="16" fill="#34d399" fill-opacity="0.3"/>
+    <circle cx="346" cy="180" r="9" fill="#34d399"/>
+    <rect x="138" y="307" width="66" height="50" rx="13" fill="#334155"/>
+    <circle cx="171" cy="332" r="9" fill="#94a3b8"/>
+    <rect x="223" y="307" width="66" height="50" rx="13" fill="#059669"/>
+    <circle cx="256" cy="332" r="9" fill="#a7f3d0"/>
+    <rect x="308" y="307" width="66" height="50" rx="13" fill="#0284c7"/>
+    <circle cx="341" cy="332" r="9" fill="#bae6fd"/>
+  </g>
+  <rect x="16" y="16" width="480" height="480" rx="112" ry="112" fill="none" stroke="#34d399" stroke-opacity="0.3" stroke-width="9"/>
 </svg>
-
